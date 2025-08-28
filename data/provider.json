@@ -1,0 +1,153 @@
+{
+    "$id": "uhc/provider.static.schema.json",
+    "version": "1.0",
+    "meta": {
+        "name": "UHC Provider (Deterministic Manual: Dr. Berger)",
+        "description": "Static provider data used across all batches; feeds two-attempts-then-manual lookup.",
+        "scope": "global",
+        "applyToAllBatches": true,
+        "live_testing_verified": true
+    },
+    "lookup_contract": {
+        "policy": "two-attempts-then-manual",
+        "attempts": 2,
+        "deterministicFailureExpected": true,
+        "searchFields": [
+            "Last Name",
+            "City",
+            "State"
+        ],
+        "manualDetect": {
+            "triggerText": [
+                "We still can't find this provider"
+            ],
+            "presenceOfAnyLabels": [
+                "Tax Identification Number",
+                "Last name"
+            ]
+        }
+    },
+    "provider_type_selection": {
+        "field_type": "radio",
+        "options": [
+            "Individual Provider",
+            "Provider Group"
+        ],
+        "selected": "Individual Provider"
+    },
+    "provider_static": {
+        "Provider Type": "Individual Provider",
+        "First Name": "Allen",
+        "Last Name": "Berger, Ph.D",
+        "Provider Tax Identification Number (TIN)": "355444379",
+        "National Provider Identification (NPI)": "1700226263",
+        "Address 1": "5655 Lindero Canyon Rd",
+        "Address 2": "Bldg. 500, Suite 517",
+        "City": "Westlake Village",
+        "State": "CA",
+        "ZIP": "91361"
+    },
+    "field_aliases": {
+        "Provider Tax Identification Number (TIN)": [
+            "Tax Identification Number",
+            "TIN",
+            "Tax ID"
+        ],
+        "National Provider Identification (NPI)": [
+            "NPI",
+            "National Provider Identification"
+        ],
+        "ZIP": [
+            "ZIP code",
+            "Postal Code"
+        ]
+    },
+    "selectors_map_keys": {
+        "tin": "tin",
+        "npi": "npi",
+        "providerLastName": "providerLastName",
+        "providerFirstName": "providerFirstName",
+        "providerType": "providerType",
+        "address1": "address1",
+        "address2": "address2",
+        "city": "city",
+        "state": "state",
+        "zip": "zip"
+    },
+    "required_keys": [
+        "Provider Type",
+        "First Name",
+        "Last Name",
+        "Provider Tax Identification Number (TIN)",
+        "National Provider Identification (NPI)",
+        "Address 1",
+        "City",
+        "State",
+        "ZIP"
+    ],
+    "validation": {
+        "Provider Tax Identification Number (TIN)": {
+            "format": "9_digits",
+            "example": "355444379"
+        },
+        "National Provider Identification (NPI)": {
+            "format": "10_digits",
+            "example": "1700226263"
+        },
+        "ZIP": {
+            "format": "5_digits",
+            "example": "91361"
+        }
+    },
+    "live_testing_verified": {
+        "date": "2025-08-20",
+        "confirmed_behaviors": [
+            "lookup_always_fails_after_2_attempts",
+            "manual_fields_appear_with_trigger_text",
+            "provider_type_is_radio_selection",
+            "all_manual_fields_required_for_advance"
+        ]
+    },
+    "agent_guidance": {
+        "consistency_rules": [
+            "Treat `provider_static` as immutable across all batches.",
+            "Never mutate provider data at runtime; use the same object for every batch run."
+        ],
+        "orchestration": [
+            "Initialize provider cache once per session; pass the same object to every batch run.",
+            "Provider Lookup Module must always: attempt 1 → attempt 2 → manual entry using `provider_static`."
+        ],
+        "tampermonkey_v2_patch": {
+            "options": {
+                "hardcode_inline": {
+                    "how": "Paste the `provider_static` object into the script as a constant.",
+                    "snippet": "const PROVIDER = /* paste provider_static here as a JS object with real values */;"
+                },
+                "load_from_resource": {
+                    "headers": [
+                        "// @resource provider data/provider.json",
+                        "// @grant    GM_getResourceText"
+                    ],
+                    "snippet": "const PROVIDER = JSON.parse(GM_getResourceText('provider')).provider_static;"
+                }
+            },
+            "call_site_changes": [
+                "Replace any ad-hoc provider literals with `PROVIDER`.",
+                "Ensure `performProviderLookupOrManual(PROVIDER)` is called in the Provider step before Service Items.",
+                "Do not alter `lookup_contract.attempts` in code; always perform exactly two searches before manual."
+            ]
+        }
+    },
+    "testing_notes": {
+        "preflight_assertions": [
+            "All `required_keys` are present and non-empty.",
+            "`lookup_contract.attempts === 2` is enforced.",
+            "Manual detect triggers on presence of 'Tax Identification Number' or 'Last name' inputs.",
+            "Provider Type radio selection is set to 'Individual Provider'."
+        ],
+        "batch_invariance": [
+            "The same `provider_static` values are used for every claim in every batch.",
+            "No per-session overrides of provider fields are permitted."
+        ]
+    }
+}

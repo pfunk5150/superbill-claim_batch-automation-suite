@@ -1,0 +1,163 @@
+{
+    "project": "UHC Direct Medical Reimbursement Wizard Automation",
+    "version": "2.1",
+    "steps": [
+        {
+            "name": "emailVerification",
+            "anchor": {
+                "regex": "(verify your contact|email)"
+            },
+            "mode": "manual_pause",
+            "required": [
+                "Email address",
+                "Verification code"
+            ]
+        },
+        {
+            "name": "subscriberInfo",
+            "anchor": {
+                "text": "subscriber information"
+            },
+            "required": [
+                "Member ID",
+                "Date of Birth",
+                "Group Number"
+            ]
+        },
+        {
+            "name": "patientInfo",
+            "anchor": {
+                "text": "patient information"
+            },
+            "required": [
+                "Patient Type"
+            ],
+            "defaults": {
+                "Patient Type": "Subscriber"
+            }
+        },
+        {
+            "name": "payerInfo",
+            "anchor": {
+                "regex": "(payer information|coordination)"
+            },
+            "required": [
+                "Other medical insurance"
+            ]
+        },
+        {
+            "name": "submissionType",
+            "anchor": {
+                "text": "submission type"
+            },
+            "required": [
+                "Submission type",
+                "Where were the services rendered?"
+            ],
+            "defaults": {
+                "Submission type": "Mental Health",
+                "Where were the services rendered?": "Telehealth"
+            }
+        },
+        {
+            "name": "providerInfo",
+            "anchor": {
+                "text": "provider information"
+            },
+            "provider": {
+                "policy": "two-attempts-then-manual",
+                "lookupInputs": [
+                    "lastName",
+                    "city",
+                    "state"
+                ],
+                "manualDetectByLabels": [
+                    "Tax ID",
+                    "Last name"
+                ],
+                "manualRequired": [
+                    "Tax ID",
+                    "NPI",
+                    "First Name",
+                    "Last Name",
+                    "Address 1",
+                    "City",
+                    "State",
+                    "ZIP"
+                ],
+                "auditMask": [
+                    "memberId",
+                    "npi",
+                    "ssn",
+                    "tin"
+                ]
+            }
+        },
+        {
+            "name": "serviceItems",
+            "anchor": {
+                "regex": "(submission details|service item|diagnosis)"
+            },
+            "sessionLoop": {
+                "maxSessions": 18,
+                "promptYesRegex": "(same as previous|same cpt|same fee)",
+                "newDateFieldWait": true,
+                "firstRow": [
+                    "Diagnosis code",
+                    "Procedure code",
+                    "Units",
+                    "Date of service",
+                    "Charge amount"
+                ],
+                "subsequentRow": [
+                    "Date of service"
+                ]
+            }
+        },
+        {
+            "name": "attachments",
+            "anchor": {
+                "regex": "attachment"
+            },
+            "optional": true
+        },
+        {
+            "name": "review",
+            "anchor": {
+                "text": "review and submit"
+            },
+            "mode": "human_only",
+            "autoSubmit": false
+        }
+    ],
+    "selectorPolicy": {
+        "priority": [
+            "label",
+            "aria-label",
+            "name",
+            "placeholder"
+        ],
+        "forbidden": [
+            ":contains()"
+        ],
+        "panelScope": true
+    },
+    "guardrails": {
+        "advanceWaitVerify": true,
+        "phiMasking": [
+            "memberId",
+            "npi",
+            "ssn",
+            "tin",
+            "dates"
+        ],
+        "pauseOnDesync": true,
+        "neverAutoSubmit": true
+    },
+    "acceptanceCriteria": {
+        "stepNavigation": "Each step completes (visible anchor) before advancing.",
+        "providerLookup": "Exactly 2 lookup submits precede manual fields; manual fields fully populated.",
+        "sessionHandling": "Yes-loop adds exactly one row at a time; first row complete, subsequent rows date-only; max 18.",
+        "auditTrail": "Masked logs for all actions."
+    }
+}

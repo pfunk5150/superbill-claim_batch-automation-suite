@@ -1,0 +1,485 @@
+{
+    "version": "1.0",
+    "fallbackOrder": [
+        "label",
+        "aria",
+        "name",
+        "placeholder"
+    ],
+    "guardrails": {
+        "forbiddenSelectors": [
+            ":contains()"
+        ],
+        "maskFields": [
+            "memberId",
+            "npi",
+            "ssn",
+            "tin",
+            "dates"
+        ]
+    },
+    "buttons": {
+        "next": {
+            "labels": [
+                "Next",
+                "Continue"
+            ],
+            "excludeText": [
+                "Submit",
+                "Submit Claim"
+            ],
+            "css": "button:not([type='submit'])"
+        },
+        "addServiceItem": [
+            "Add a Service Item"
+        ],
+        "validateCode": {
+            "labels": [
+                "Validate",
+                "Validate response"
+            ],
+            "context": "email_verification"
+        },
+        "search": {
+            "labels": [
+                "Search",
+                "Find Provider"
+            ],
+            "context": "provider_lookup"
+        }
+    },
+    "panels": {
+        "serviceItems": {
+            "scoped": true,
+            "datePlaceholders": [
+                "mm/dd/yyyy",
+                "MM/DD/YYYY"
+            ]
+        }
+    },
+    "provider": {
+        "lookupPolicy": "two-attempts-then-manual",
+        "lookupInputs": [
+            "Last name",
+            "City",
+            "State"
+        ],
+        "manualDetect": {
+            "labelsAny": [
+                "Tax ID",
+                "Last name"
+            ]
+        }
+    },
+    "yesSameAsPrevious": {
+        "containerText": [
+            "Is the new service item for the same Procedure code, Charge amount and Units?"
+        ],
+        "yesControls": [
+            {
+                "css": "input[type='radio'][value='Yes']"
+            },
+            {
+                "labelTextEquals": "Yes"
+            }
+        ]
+    },
+    "stepContext": {
+        "subscriberInfo": {
+            "anchor": "subscriber information",
+            "requiredFields": [
+                "memberId",
+                "dateOfBirth",
+                "groupNumber"
+            ]
+        },
+        "providerInfo": {
+            "anchor": "provider information",
+            "lookupRequired": true,
+            "manualFieldsAfterLookup": [
+                "tin",
+                "npi",
+                "providerFirstName",
+                "providerLastName"
+            ]
+        }
+    },
+    "dynamicFields": {
+        "manualProviderFieldset": {
+            "triggerText": [
+                "We still can't find this provider"
+            ],
+            "fieldsAppear": [
+                "tin",
+                "npi",
+                "address1",
+                "city",
+                "state",
+                "zip"
+            ]
+        },
+        "newServiceDateField": {
+            "afterYesClick": true,
+            "detectBy": "last input[placeholder*='mm/dd/yyyy' i]"
+        }
+    },
+    "serviceLocationOptions": [
+        "Telehealth",
+        "Office",
+        "Home",
+        "Inpatient Hospital Doctor Bill",
+        "Outpatient Hospital Doctor Bill"
+    ],
+    "fields": {
+        "email": {
+            "label": [
+                "Enter your email address"
+            ],
+            "aria": [
+                "email address"
+            ],
+            "name": [
+                "email"
+            ],
+            "placeholder": [
+                "Enter your email address"
+            ]
+        },
+        "verificationCode": {
+            "label": [
+                "Enter code"
+            ],
+            "aria": [
+                "verification code",
+                "enter code"
+            ],
+            "name": [
+                "code",
+                "verificationCode"
+            ],
+            "placeholder": [
+                "Enter code"
+            ]
+        },
+        "memberId": {
+            "label": [
+                "Member ID",
+                "Subscriber ID"
+            ],
+            "aria": [
+                "member id",
+                "subscriber id"
+            ],
+            "name": [
+                "memberid",
+                "subscriberId"
+            ],
+            "placeholder": [
+                "Member ID",
+                "Subscriber ID"
+            ]
+        },
+        "dateOfBirth": {
+            "label": [
+                "Subscriber's date of birth",
+                "Date of Birth"
+            ],
+            "aria": [
+                "date of birth",
+                "dob"
+            ],
+            "name": [
+                "dob",
+                "dateOfBirth"
+            ],
+            "placeholder": [
+                "MM/DD/YYYY",
+                "mm/dd/yyyy"
+            ]
+        },
+        "groupNumber": {
+            "label": [
+                "Group Number"
+            ],
+            "aria": [
+                "group number"
+            ],
+            "name": [
+                "group",
+                "groupNumber"
+            ],
+            "placeholder": [
+                "Group number",
+                "Group ID"
+            ]
+        },
+        "patientType": {
+            "label": [
+                "Patient type",
+                "Submission is for"
+            ],
+            "aria": [
+                "patient type",
+                "submission is for"
+            ],
+            "name": [
+                "patientType"
+            ]
+        },
+        "otherInsurance": {
+            "label": [
+                "Other medical insurance"
+            ],
+            "aria": [
+                "other medical insurance"
+            ],
+            "name": [
+                "otherInsurance"
+            ]
+        },
+        "foreignCountry": {
+            "label": [
+                "Foreign country"
+            ],
+            "aria": [
+                "foreign country"
+            ],
+            "name": [
+                "foreignCountry"
+            ]
+        },
+        "submissionType": {
+            "label": [
+                "Submission type"
+            ],
+            "aria": [
+                "submission type"
+            ],
+            "name": [
+                "submissionType"
+            ]
+        },
+        "serviceLocation": {
+            "label": [
+                "Where were the services rendered?"
+            ],
+            "aria": [
+                "services rendered"
+            ],
+            "name": [
+                "serviceLocation"
+            ]
+        },
+        "providerType": {
+            "label": [
+                "Individual provider or Provider group"
+            ],
+            "radioOptions": [
+                "Individual Provider",
+                "Provider Group"
+            ],
+            "required": true
+        },
+        "providerLastName": {
+            "label": [
+                "Last name"
+            ],
+            "aria": [
+                "last name"
+            ],
+            "name": [
+                "providerLastName"
+            ]
+        },
+        "providerFirstName": {
+            "label": [
+                "First name"
+            ],
+            "aria": [
+                "first name"
+            ],
+            "name": [
+                "providerFirstName"
+            ]
+        },
+        "tin": {
+            "label": [
+                "Provider Tax Identification Number (TIN)",
+                "Tax Identification Number (TIN)"
+            ],
+            "aria": [
+                "tax id",
+                "tin"
+            ],
+            "name": [
+                "tin",
+                "taxId"
+            ]
+        },
+        "npi": {
+            "label": [
+                "National Provider Identification (NPI)"
+            ],
+            "aria": [
+                "npi"
+            ],
+            "name": [
+                "npi"
+            ]
+        },
+        "address1": {
+            "label": [
+                "Address 1",
+                "Address line 1"
+            ],
+            "aria": [
+                "address 1",
+                "address line 1"
+            ],
+            "name": [
+                "address1",
+                "addressLine1"
+            ]
+        },
+        "address2": {
+            "label": [
+                "Address 2",
+                "Address line 2"
+            ],
+            "aria": [
+                "address 2",
+                "address line 2"
+            ],
+            "name": [
+                "address2",
+                "addressLine2"
+            ]
+        },
+        "city": {
+            "label": [
+                "City"
+            ],
+            "aria": [
+                "city"
+            ],
+            "name": [
+                "city"
+            ]
+        },
+        "state": {
+            "label": [
+                "State"
+            ],
+            "aria": [
+                "state"
+            ],
+            "name": [
+                "state"
+            ]
+        },
+        "zip": {
+            "label": [
+                "ZIP",
+                "ZIP code"
+            ],
+            "aria": [
+                "zip",
+                "zip code",
+                "postal"
+            ],
+            "name": [
+                "zip",
+                "zipCode",
+                "postalCode"
+            ]
+        },
+        "phone": {
+            "label": [
+                "Phone",
+                "Phone number"
+            ],
+            "aria": [
+                "phone"
+            ],
+            "name": [
+                "phone",
+                "phoneNumber"
+            ]
+        },
+        "diagnosisCode": {
+            "label": [
+                "Diagnosis code(s) (ICD 10)"
+            ],
+            "aria": [
+                "diagnosis"
+            ],
+            "name": [
+                "diagnosis"
+            ],
+            "placeholder": [
+                "ICD 10"
+            ]
+        },
+        "procedureCode": {
+            "label": [
+                "Procedure code (CPT/HCPCS code)"
+            ],
+            "aria": [
+                "procedure",
+                "cpt"
+            ],
+            "name": [
+                "procedureCode"
+            ],
+            "placeholder": [
+                "CPT/HCPCS"
+            ]
+        },
+        "units": {
+            "label": [
+                "Units / quantity"
+            ],
+            "aria": [
+                "units",
+                "quantity"
+            ],
+            "name": [
+                "units"
+            ]
+        },
+        "dateOfService": {
+            "label": [
+                "Date of service"
+            ],
+            "aria": [
+                "date of service"
+            ],
+            "name": [
+                "dos",
+                "dateOfService"
+            ],
+            "placeholder": [
+                "MM/DD/YYYY",
+                "mm/dd/yyyy"
+            ]
+        },
+        "chargeAmount": {
+            "label": [
+                "Charge amount",
+                "Fee amount"
+            ],
+            "aria": [
+                "charge",
+                "fee"
+            ],
+            "name": [
+                "chargeAmount",
+                "feeAmount"
+            ],
+            "placeholder": [
+                "0.00",
+                "$0.00"
+            ]
+        }
+    }
+}
