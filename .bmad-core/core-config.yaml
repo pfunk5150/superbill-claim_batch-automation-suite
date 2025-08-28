@@ -1,0 +1,28 @@
+# <!-- Powered by BMAD™ Core -->
+markdownExploder: true
+qa:
+  qaLocation: docs/qa
+prd:
+  prdFile: spec/contract.json
+  prdVersion: null
+  prdSharded: false
+  prdShardedLocation: null
+  epicFilePattern: null
+architecture:
+  architectureFile: script/tampermonkey-v3.0-patched.js
+  architectureVersion: null
+  architectureSharded: false
+  architectureShardedLocation: null
+customTechnicalDocuments: null
+devLoadAlwaysFiles:
+  - spec/contract.json
+  - script/tampermonkey-v3.0-patched.js
+  - src/audit.js
+  - src/dom.js
+  - src/provider.js
+  - src/selectors.js
+  - src/session.js
+  - src/state.js
+devDebugLog: .ai/debug-log.md
+devStoryLocation: docs/stories
+slashPrefix: BMad
